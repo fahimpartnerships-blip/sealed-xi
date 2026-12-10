@@ -1,0 +1,674 @@
+[
+  {
+    "name": "Kylian Mbappé",
+    "id": "kylian-mbappe",
+    "pool": "Current",
+    "mainPosition": "ST",
+    "clue": "Came through the Bondy and Clairefontaine academies, and was given number 29 when he arrived in Paris. His mother is a former handball player."
+  },
+  {
+    "name": "Erling Haaland",
+    "id": "erling-haaland",
+    "pool": "Current",
+    "mainPosition": "ST",
+    "clue": "Born in Leeds but plays for Norway. His boyhood club was Bryne, and his first move abroad took him to Austria."
+  },
+  {
+    "name": "Harry Kane",
+    "id": "harry-kane",
+    "pool": "Current",
+    "mainPosition": "ST",
+    "clue": "Had four separate loan spells away from his main club, and was on the books of both Arsenal and Watford as a boy."
+  },
+  {
+    "name": "Jude Bellingham",
+    "id": "jude-bellingham",
+    "pool": "Current",
+    "mainPosition": "CAM",
+    "clue": "Born in Stourbridge. He wore 22 at his club in Germany and 5 at his club in Spain, and his younger brother is also a professional."
+  },
+  {
+    "name": "Lamine Yamal",
+    "id": "lamine-yamal",
+    "pool": "Current",
+    "mainPosition": "RW",
+    "clue": "Grew up in Rocafonda, a neighbourhood of Mataró. His father is Moroccan and his mother is from Equatorial Guinea."
+  },
+  {
+    "name": "Michael Olise",
+    "id": "michael-olise",
+    "pool": "Current",
+    "mainPosition": "RM",
+    "clue": "Passed through the academies of Arsenal, Chelsea and Manchester City before breaking through at Reading. Born in London, he plays international football for France."
+  },
+  {
+    "name": "Ousmane Dembélé",
+    "id": "ousmane-dembele",
+    "pool": "Current",
+    "mainPosition": "ST",
+    "clue": "Born in Vernon, Normandy, and started out at Madeleine Évreux. He wore 7 at Dortmund, then was handed number 11 at his next club."
+  },
+  {
+    "name": "Pedri",
+    "id": "pedri",
+    "pool": "Current",
+    "mainPosition": "CM",
+    "clue": "From Tenerife. He signed for his big club in 2019 but spent the following season on loan with his previous club, and has worn both 16 and 8 since."
+  },
+  {
+    "name": "Rodri",
+    "id": "rodri",
+    "pool": "Current",
+    "mainPosition": "CDM",
+    "clue": "Born in Madrid, he played for Villarreal, then spent exactly one season at Atlético before moving to England, where he wears 16."
+  },
+  {
+    "name": "Thibaut Courtois",
+    "id": "thibaut-courtois",
+    "pool": "Current",
+    "mainPosition": "GK",
+    "clue": "Born in Bree and came through at Genk; his older sister is a professional volleyball player. After signing for an English club he spent three years on loan in Madrid."
+  },
+  {
+    "name": "Bruno Fernandes",
+    "id": "bruno-fernandes",
+    "pool": "Current",
+    "mainPosition": "CAM",
+    "clue": "Born in Maia and came through Boavista's youth system. He arrived at his English club wearing 18, then switched to the 8 he had worn in Lisbon."
+  },
+  {
+    "name": "Lionel Messi",
+    "id": "lionel-messi",
+    "pool": "Current",
+    "mainPosition": "CAM",
+    "clue": "Started at a local side called Abanderado Grandoli, coached by his father. He wore 30 at the start of his senior career and again at his French club."
+  },
+  {
+    "name": "Achraf Hakimi",
+    "id": "achraf-hakimi",
+    "pool": "Current",
+    "mainPosition": "RB",
+    "clue": "Spent two seasons on loan in Germany from his Madrid club, then one season in Milan, before moving to Paris, where he wears 2."
+  },
+  {
+    "name": "Declan Rice",
+    "id": "declan-rice",
+    "pool": "Current",
+    "mainPosition": "CDM",
+    "clue": "Played three times for the Republic of Ireland before switching to England, and wore number 41 at two different London clubs."
+  },
+  {
+    "name": "Virgil van Dijk",
+    "id": "virgil-van-dijk",
+    "pool": "Current",
+    "mainPosition": "CB",
+    "clue": "Spent his youth at Willem II and was used at right-back early in his career. He wore 17 at his first English club and 4 at his next."
+  },
+  {
+    "name": "William Saliba",
+    "id": "william-saliba",
+    "pool": "Current",
+    "mainPosition": "CB",
+    "clue": "Born in Bondoufle, near Paris, and started at Saint-Étienne. He has worn 12 and then 2 for his London club."
+  },
+  {
+    "name": "Mohamed Salah",
+    "id": "mohamed-salah",
+    "pool": "Current",
+    "mainPosition": "RM",
+    "clue": "Began at Al-Mokawloon in Egypt, then moved to Switzerland. He wore 17 at a London club and 11 in Rome."
+  },
+  {
+    "name": "Kevin De Bruyne",
+    "id": "kevin-de-bruyne",
+    "pool": "Current",
+    "mainPosition": "CAM",
+    "clue": "Came through the youth ranks at Gent and Genk, and moved to England as a young man. He was loaned from his first English club to Werder Bremen."
+  },
+  {
+    "name": "Robert Lewandowski",
+    "id": "robert-lewandowski",
+    "pool": "Current",
+    "mainPosition": "ST",
+    "clue": "Began at Delta Warsaw and spent his early twenties in Poland's lower leagues with Znicz Pruszków, before Lech Poznań, then Germany and Spain."
+  },
+  {
+    "name": "Cristiano Ronaldo",
+    "id": "cristiano-ronaldo",
+    "pool": "Current",
+    "mainPosition": "ST",
+    "clue": "Started at a club called Andorinha before moving to Nacional as a boy. His career has taken in top divisions in five different countries."
+  },
+  {
+    "name": "Karim Benzema",
+    "id": "karim-benzema",
+    "pool": "Current",
+    "mainPosition": "ST",
+    "clue": "Born in Bron, near Lyon, and came through Bron Terraillon and Lyon's youth sides. He spent 14 seasons in Spain before moving to Saudi Arabia."
+  },
+  {
+    "name": "Luka Modrić",
+    "id": "luka-modric",
+    "pool": "Current",
+    "mainPosition": "CM",
+    "clue": "Went out on loan as a teenager to Zrinjski Mostar in Bosnia and to Inter Zaprešić, then spent four seasons in London before moving to Spain."
+  },
+  {
+    "name": "Antoine Griezmann",
+    "id": "antoine-griezmann",
+    "pool": "Current",
+    "mainPosition": "ST",
+    "clue": "Born in Mâcon. He wore 17 at his Catalan club, and after two seasons there was loaned back to his previous Madrid club."
+  },
+  {
+    "name": "Bukayo Saka",
+    "id": "bukayo-saka",
+    "pool": "Current",
+    "mainPosition": "RW",
+    "clue": "Born in Ealing to Nigerian parents. He made his first-team debut wearing 87 and now wears 7."
+  },
+  {
+    "name": "Jamal Musiala",
+    "id": "jamal-musiala",
+    "pool": "Current",
+    "mainPosition": "CAM",
+    "clue": "Born in Stuttgart, he moved to England aged seven and passed through the academies of Southampton and Chelsea. He played twice for England's under-21s."
+  },
+  {
+    "name": "Florian Wirtz",
+    "id": "florian-wirtz",
+    "pool": "Current",
+    "mainPosition": "CAM",
+    "clue": "Spent ten years in 1. FC Köln's academy before moving up the Rhine. He wore 27 at his first senior club."
+  },
+  {
+    "name": "Gianluigi Donnarumma",
+    "id": "gianluigi-donnarumma",
+    "pool": "Current",
+    "mainPosition": "GK",
+    "clue": "Wore 99 at both of his first two clubs. His older brother Antonio is also a professional goalkeeper."
+  },
+  {
+    "name": "Alisson",
+    "id": "alisson",
+    "pool": "Current",
+    "mainPosition": "GK",
+    "clue": "His older brother Muriel is also a goalkeeper. He spent two seasons at a Rome club before moving to England."
+  },
+  {
+    "name": "Emiliano Martínez",
+    "id": "emiliano-martinez",
+    "pool": "Current",
+    "mainPosition": "GK",
+    "clue": "Born in Mar del Plata and started at Independiente. He wore 26 at his first English club and 23 at his second."
+  },
+  {
+    "name": "Victor Osimhen",
+    "id": "victor-osimhen",
+    "pool": "Current",
+    "mainPosition": "ST",
+    "clue": "Began at Ultimate Strikers Academy in Nigeria and signed for Wolfsburg at 18, but was loaned to Charleroi. He has since played in France, Italy and Turkey."
+  },
+  {
+    "name": "Viktor Gyökeres",
+    "id": "viktor-gyokeres",
+    "pool": "Current",
+    "mainPosition": "ST",
+    "clue": "Born in Stockholm and started at Brommapojkarna. Signed by an English south-coast club, he was loaned to St. Pauli and Swansea."
+  },
+  {
+    "name": "Mike Maignan",
+    "id": "mike-maignan",
+    "pool": "Current",
+    "mainPosition": "GK",
+    "clue": "Born in French Guiana and came through PSG's academy. He moved to Lille first, and wears 16 at his Italian club."
+  },
+  {
+    "name": "Granit Xhaka",
+    "id": "granit-xhaka",
+    "pool": "Current",
+    "mainPosition": "CDM",
+    "clue": "Born in Basel to a family from Kosovo. He wore 34 at his first Bundesliga club and 29 at his first English club."
+  },
+  {
+    "name": "Joshua Kimmich",
+    "id": "joshua-kimmich",
+    "pool": "Current",
+    "mainPosition": "CDM",
+    "clue": "Born in Rottweil. He spent a season in Germany's second tier with RB Leipzig before moving to Munich, where he wore 32 before switching to 6."
+  },
+  {
+    "name": "Trent Alexander-Arnold",
+    "id": "trent-alexander-arnold",
+    "pool": "Current",
+    "mainPosition": "RB",
+    "clue": "Born in Liverpool and has been in an academy since he was a small boy. He wore the unusually high number 66 in the first team, and 12 at his Spanish club."
+  },
+  {
+    "name": "Lautaro Martínez",
+    "id": "lautaro-martinez",
+    "pool": "Current",
+    "mainPosition": "ST",
+    "clue": "Began at Liniers in Bahía Blanca, moved to Racing Club as a teenager, and joined his Italian club in 2018."
+  },
+  {
+    "name": "N'Golo Kanté",
+    "id": "n-golo-kante",
+    "pool": "Current",
+    "mainPosition": "CDM",
+    "clue": "Born in Paris to Malian parents. He came through JS Suresnes and Boulogne, then moved on to Caen before England."
+  },
+  {
+    "name": "Aymeric Laporte",
+    "id": "aymeric-laporte",
+    "pool": "Current",
+    "mainPosition": "CB",
+    "clue": "Born in Agen. He joined a Basque club's academy as a teenager, later played in England and Saudi Arabia, and has since returned to Spain."
+  },
+  {
+    "name": "Pelé",
+    "id": "pele",
+    "pool": "Legend",
+    "mainPosition": "CAM",
+    "clue": "Played in youth sides including Sete de Setembro and Bauru. He spent 18 years at one Brazilian club before finishing his career in New York."
+  },
+  {
+    "name": "Diego Maradona",
+    "id": "diego-maradona",
+    "pool": "Legend",
+    "mainPosition": "CAM",
+    "clue": "Recommended to a junior side called Los Cebollitas as a boy. His clubs included Argentinos Juniors, Sevilla and Newell's Old Boys."
+  },
+  {
+    "name": "Johan Cruyff",
+    "id": "johan-cruyff",
+    "pool": "Legend",
+    "mainPosition": "CAM",
+    "clue": "In his final years he played for LA Aztecs, Washington Diplomats, Levante on loan and Feyenoord. His mother worked as a cleaner at his first club."
+  },
+  {
+    "name": "Franz Beckenbauer",
+    "id": "franz-beckenbauer",
+    "pool": "Legend",
+    "mainPosition": "CB",
+    "clue": "Began at SC 1906 München before joining Bayern's youth ranks at 14. He later played for Hamburg and in New York."
+  },
+  {
+    "name": "Paolo Maldini",
+    "id": "paolo-maldini",
+    "pool": "Legend",
+    "mainPosition": "CB",
+    "clue": "Made his senior debut at 16 under Nils Liedholm, at right-back, wearing 3. His son Daniel is also a professional."
+  },
+  {
+    "name": "Franco Baresi",
+    "id": "franco-baresi",
+    "pool": "Legend",
+    "mainPosition": "CB",
+    "clue": "His older brother Giuseppe played for Inter, but Franco was turned down by that club as a boy and went to the other Milan side."
+  },
+  {
+    "name": "Cafu",
+    "id": "cafu",
+    "pool": "Legend",
+    "mainPosition": "RB",
+    "clue": "Born in Itaquaquecetuba. He played in Spain for Zaragoza before moving to Italy, where he wore 2 for two different clubs."
+  },
+  {
+    "name": "Roberto Carlos",
+    "id": "roberto-carlos",
+    "pool": "Legend",
+    "mainPosition": "LB",
+    "clue": "Spent one season at Inter early in his career. He ended it in Russia with Anzhi, and finally in India with Delhi Dynamos."
+  },
+  {
+    "name": "Zinedine Zidane",
+    "id": "zinedine-zidane",
+    "pool": "Legend",
+    "mainPosition": "CAM",
+    "clue": "Began at Cannes and is of Algerian heritage. He wore 21 at Juventus and 5 in Spain."
+  },
+  {
+    "name": "Ronaldinho",
+    "id": "ronaldinho",
+    "pool": "Legend",
+    "mainPosition": "LW",
+    "clue": "His older brother Assis was also a professional. He wore 80 at his Italian club and finished his career in Mexico with Querétaro."
+  },
+  {
+    "name": "Rivaldo",
+    "id": "rivaldo",
+    "pool": "Legend",
+    "mainPosition": "LW",
+    "clue": "Spent his final years in Uzbekistan with Bunyodkor and then in Angola with Kabuscorp. He also played in Greece for two clubs."
+  },
+  {
+    "name": "Kaká",
+    "id": "kaka",
+    "pool": "Legend",
+    "mainPosition": "CAM",
+    "clue": "Born in Brasília. He wore 22 at his Italian club and 8 in Spain, and finished his career in the USA with Orlando."
+  },
+  {
+    "name": "Thierry Henry",
+    "id": "thierry-henry",
+    "pool": "Legend",
+    "mainPosition": "ST",
+    "clue": "Born in Les Ulis and came through Clairefontaine and Monaco. He wore 14 at both his English club and Barcelona, and finished in MLS."
+  },
+  {
+    "name": "Dennis Bergkamp",
+    "id": "dennis-bergkamp",
+    "pool": "Legend",
+    "mainPosition": "ST",
+    "clue": "His parents named him after a Scottish striker, Denis Law. He spent two seasons in Italy before eleven years in London."
+  },
+  {
+    "name": "Patrick Vieira",
+    "id": "patrick-vieira",
+    "pool": "Legend",
+    "mainPosition": "CM",
+    "clue": "Born in Dakar and started at Cannes. He played for both Milan clubs and wore 4 in England."
+  },
+  {
+    "name": "Francesco Totti",
+    "id": "francesco-totti",
+    "pool": "Legend",
+    "mainPosition": "ST",
+    "clue": "Came through Lodigiani's youth system and made his Serie A debut at 16 under Vujadin Boškov, wearing 10."
+  },
+  {
+    "name": "Alessandro Del Piero",
+    "id": "alessandro-del-piero",
+    "pool": "Legend",
+    "mainPosition": "CAM",
+    "clue": "Came through San Vendemiano and Padova's youth sides. He finished his career in Australia and India."
+  },
+  {
+    "name": "Roberto Baggio",
+    "id": "roberto-baggio",
+    "pool": "Legend",
+    "mainPosition": "CAM",
+    "clue": "A practising Buddhist who began at Vicenza. He played for both Milan clubs and Juventus, and finished at Brescia."
+  },
+  {
+    "name": "Andrea Pirlo",
+    "id": "andrea-pirlo",
+    "pool": "Legend",
+    "mainPosition": "CM",
+    "clue": "Began as a trequartista at Brescia. He played for both Milan clubs and Juventus, and ended his career in MLS."
+  },
+  {
+    "name": "Gianluigi Buffon",
+    "id": "gianluigi-buffon",
+    "pool": "Legend",
+    "mainPosition": "GK",
+    "clue": "Began as a midfielder in youth football with Canaletto. He wore 77 at his first club and spent one season at PSG."
+  },
+  {
+    "name": "Iker Casillas",
+    "id": "iker-casillas",
+    "pool": "Legend",
+    "mainPosition": "GK",
+    "clue": "Born in Móstoles. He spent his last five seasons in Portugal, where he suffered a heart attack in training in 2019."
+  },
+  {
+    "name": "Oliver Kahn",
+    "id": "oliver-kahn",
+    "pool": "Legend",
+    "mainPosition": "GK",
+    "clue": "Joined Karlsruhe's youth system at six, where his father Rolf had played. He left in 1994 for Bavaria."
+  },
+  {
+    "name": "Eusébio",
+    "id": "eusebio",
+    "pool": "Legend",
+    "mainPosition": "ST",
+    "clue": "Born in Lourenço Marques, Mozambique. Later in his career he played in Boston, Toronto, Las Vegas and Monterrey."
+  },
+  {
+    "name": "Ferenc Puskás",
+    "id": "ferenc-puskas",
+    "pool": "Legend",
+    "mainPosition": "ST",
+    "clue": "Won four caps for Spain after playing for Hungary. He later coached in Greece, Chile and Australia."
+  },
+  {
+    "name": "Bobby Charlton",
+    "id": "bobby-charlton",
+    "pool": "Legend",
+    "mainPosition": "CAM",
+    "clue": "Related through his mother to a family of footballers. He was later player-manager at Preston and played for Waterford in 1976."
+  },
+  {
+    "name": "George Best",
+    "id": "george-best",
+    "pool": "Legend",
+    "mainPosition": "RW",
+    "clue": "Grew up supporting Glentoran. Late in his career he played for Cork Celtic, Fulham, Hibernian and clubs in California and Florida."
+  },
+  {
+    "name": "Ruud Gullit",
+    "id": "ruud-gullit",
+    "pool": "Legend",
+    "mainPosition": "CAM",
+    "clue": "Began as a sweeper at Haarlem and has Surinamese roots. He played for Milan and Sampdoria before moving to London."
+  },
+  {
+    "name": "Marco van Basten",
+    "id": "marco-van-basten",
+    "pool": "Legend",
+    "mainPosition": "ST",
+    "clue": "Came through the youth ranks at Elinkwijk in Utrecht. He later managed his country, Heerenveen, AZ and Ajax."
+  },
+  {
+    "name": "Kenny Dalglish",
+    "id": "kenny-dalglish",
+    "pool": "Legend",
+    "mainPosition": "ST",
+    "clue": "Grew up supporting Rangers and was in Cumbernauld United's youth side. He later managed Blackburn, Newcastle and Liverpool, and had a spell in charge at Celtic."
+  },
+  {
+    "name": "Alan Shearer",
+    "id": "alan-shearer",
+    "pool": "Legend",
+    "mainPosition": "ST",
+    "clue": "Youth football at Wallsend Boys Club and Southampton. He later managed his hometown club for the last eight games of the 2008–09 season."
+  },
+  {
+    "name": "Steven Gerrard",
+    "id": "steven-gerrard",
+    "pool": "Legend",
+    "mainPosition": "CM",
+    "clue": "Wore 28, then 17, then 8. After leaving England he played in Los Angeles, and later managed Rangers, Aston Villa and Al-Ettifaq."
+  },
+  {
+    "name": "Frank Lampard",
+    "id": "frank-lampard",
+    "pool": "Legend",
+    "mainPosition": "CM",
+    "clue": "His uncle managed his first club. He was loaned to Swansea in 1995–96 and finished his career at New York City FC."
+  },
+  {
+    "name": "Didier Drogba",
+    "id": "didier-drogba",
+    "pool": "Legend",
+    "mainPosition": "ST",
+    "clue": "Born in Abidjan and came through Levallois's youth side in France. He finished his career in China, Turkey, Canada and the USA."
+  },
+  {
+    "name": "David Beckham",
+    "id": "david-beckham",
+    "pool": "Legend",
+    "mainPosition": "RM",
+    "clue": "Wore 7, 23 and 32 for different clubs. He had a loan at Preston as a youngster, another at Milan, and finished at PSG."
+  },
+  {
+    "name": "Paul Scholes",
+    "id": "paul-scholes",
+    "pool": "Legend",
+    "mainPosition": "CM",
+    "clue": "Supported Oldham as a boy and managed them for 31 days in 2019. He wore 22, then 18."
+  },
+  {
+    "name": "Zlatan Ibrahimović",
+    "id": "zlatan-ibrahimovic",
+    "pool": "Legend",
+    "mainPosition": "ST",
+    "clue": "Holds a black belt in taekwondo. He played for both Milan clubs, Juventus and Barcelona."
+  },
+  {
+    "name": "Wayne Rooney",
+    "id": "wayne-rooney",
+    "pool": "Legend",
+    "mainPosition": "ST",
+    "clue": "Born in Croxteth and wore 18 as a teenager. He later managed Derby, D.C. United and Birmingham."
+  },
+  {
+    "name": "Raúl",
+    "id": "raul",
+    "pool": "Legend",
+    "mainPosition": "ST",
+    "clue": "Started in the youth system of one Madrid club until it closed, then crossed the city. He later played in Germany for Schalke, in Qatar and in New York."
+  },
+  {
+    "name": "Andrés Iniesta",
+    "id": "andres-iniesta",
+    "pool": "Legend",
+    "mainPosition": "CM",
+    "clue": "Grew up in Fuentealbilla and was in Albacete's youth side before joining a bigger club at 12. He finished his career in Japan and the UAE."
+  },
+  {
+    "name": "Ronaldo Nazário",
+    "id": "ronaldo-nazario",
+    "pool": "Legend",
+    "mainPosition": "ST",
+    "clue": "Began at São Cristóvão in Rio and spent a single season at Barcelona. He later became the owner of Real Valladolid and Cruzeiro."
+  },
+  {
+    "name": "Garrincha",
+    "id": "garrincha",
+    "pool": "Legend",
+    "mainPosition": "RW",
+    "clue": "Worked in a textile factory in Pau Grande as a young man. Late in his career he played for Atlético Junior in Colombia and for Olaria."
+  },
+  {
+    "name": "Gerd Müller",
+    "id": "gerd-muller",
+    "pool": "Legend",
+    "mainPosition": "ST",
+    "clue": "Worked in a textile mill before football and wore 13. He ended his playing career in Florida with Fort Lauderdale Strikers."
+  },
+  {
+    "name": "Eric Cantona",
+    "id": "eric-cantona",
+    "pool": "Legend",
+    "mainPosition": "ST",
+    "clue": "Retired shortly before his 31st birthday. He later coached France's beach soccer side and became an actor."
+  },
+  {
+    "name": "Ole Gunnar Solskjær",
+    "id": "ole-gunnar-solskjaer",
+    "pool": "Legend",
+    "mainPosition": "ST",
+    "clue": "Began at Clausenengen in Norway and wore 20. He later managed Molde and Cardiff before taking charge of his old English club."
+  },
+  {
+    "name": "Carlos Tévez",
+    "id": "carlos-tevez",
+    "pool": "Legend",
+    "mainPosition": "ST",
+    "clue": "Wore 32 for three different English clubs, and also played in Brazil and China."
+  },
+  {
+    "name": "Gareth Bale",
+    "id": "gareth-bale",
+    "pool": "Legend",
+    "mainPosition": "RW",
+    "clue": "Started as a left-back at Southampton. He wore 11 in Madrid and in Los Angeles, where he ended his career."
+  },
+  {
+    "name": "Yaya Touré",
+    "id": "yaya-toure",
+    "pool": "Legend",
+    "mainPosition": "CM",
+    "clue": "Began in Belgium at Beveren, then moved to Ukraine. His older brother Kolo also played in England, and he wore the unusual number 42."
+  },
+  {
+    "name": "Vincent Kompany",
+    "id": "vincent-kompany",
+    "pool": "Legend",
+    "mainPosition": "CB",
+    "clue": "His father is Congolese. He played for Hamburg between Anderlecht and England, was later player-manager at Anderlecht, and managed Burnley."
+  },
+  {
+    "name": "Peter Crouch",
+    "id": "peter-crouch",
+    "pool": "Legend",
+    "mainPosition": "ST",
+    "clue": "Had loan spells at Dulwich Hamlet and in Sweden with IFK Hässleholm. He wrote a book called How to Be a Footballer."
+  },
+  {
+    "name": "Cesc Fàbregas",
+    "id": "cesc-fabregas",
+    "pool": "Legend",
+    "mainPosition": "CM",
+    "clue": "Wore number 4 at Arsenal, Barcelona and Chelsea. He later played in Monaco and Como, and became Como's coach."
+  },
+  {
+    "name": "Dimitar Berbatov",
+    "id": "dimitar-berbatov",
+    "pool": "Legend",
+    "mainPosition": "ST",
+    "clue": "Began at CSKA Sofia and later played in Monaco, Greece with PAOK and India with Kerala Blasters."
+  },
+  {
+    "name": "Jermain Defoe",
+    "id": "jermain-defoe",
+    "pool": "Legend",
+    "mainPosition": "ST",
+    "clue": "Came through at Charlton and was loaned to Bournemouth. Late in his career he played in Canada with Toronto and in Scotland with Rangers."
+  },
+  {
+    "name": "Jay-Jay Okocha",
+    "id": "jay-jay-okocha",
+    "pool": "Legend",
+    "mainPosition": "CAM",
+    "clue": "Began in lower-league German football at Neunkirchen. He later played in Turkey and France, and finished his career at Hull City."
+  },
+  {
+    "name": "Henrik Larsson",
+    "id": "henrik-larsson",
+    "pool": "Legend",
+    "mainPosition": "ST",
+    "clue": "His father was from Cape Verde. He had a short loan at an English club in 2007 and finished his career where he began, at Helsingborg."
+  },
+  {
+    "name": "Daniel Sturridge",
+    "id": "daniel-sturridge",
+    "pool": "Legend",
+    "mainPosition": "ST",
+    "clue": "Youth football at Aston Villa, Coventry and Manchester City. Later in his career he played in Turkey with Trabzonspor and in Australia with Perth Glory."
+  },
+  {
+    "name": "David Silva",
+    "id": "david-silva",
+    "pool": "Legend",
+    "mainPosition": "CAM",
+    "clue": "Born in Arguineguín on Gran Canaria. He had loans at Eibar and Celta, wore 21 at three clubs, and finished at Real Sociedad."
+  },
+  {
+    "name": "Ledley King",
+    "id": "ledley-king",
+    "pool": "Legend",
+    "mainPosition": "CB",
+    "clue": "Born in Bow, east London. He wore 26 for his only senior club and played at both centre-back and in defensive midfield."
+  },
+  {
+    "name": "Leighton Baines",
+    "id": "leighton-baines",
+    "pool": "Legend",
+    "mainPosition": "LB",
+    "clue": "Born in Kirkby and came through Wigan's youth system. He left Wigan in 2007 for a Merseyside club."
+  }
+]

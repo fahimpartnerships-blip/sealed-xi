@@ -1,0 +1,33 @@
+{
+  "name": "sealed-xi",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -k \"node server/index.js\" \"vite\"",
+    "start": "node server/index.js",
+    "build": "vite build",
+    "test": "node --test test/*.test.js",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "dependencies": {
+    "@fontsource/antonio": "^5.3.1",
+    "@fontsource/archivo": "^5.3.1",
+    "@fontsource/archivo-black": "^5.3.1",
+    "@fontsource/manrope": "^5.3.2",
+    "@fontsource/syne": "^5.3.1",
+    "express": "^4.21.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "playwright": "^1.49.1",
+    "vite": "^6.0.11"
+  }
+}
