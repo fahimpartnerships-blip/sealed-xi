@@ -110,7 +110,7 @@ test("two phones share a table, hide bids, and rejoin with the same team", async
   }
 });
 
-test("a demo table seats bots that bid, place and play a solo game to full time", async () => {
+for (const demoMode of ["current", "past"]) test("a demo table (" + demoMode + ") seats bots that bid, place and play a solo game to full time", async () => {
   const historyPath = path.join(os.tmpdir(), `sealed-xi-demo-history-${process.pid}.json`);
   fs.writeFileSync(historyPath, JSON.stringify({ games: [] }));
   const server = await startServer({
@@ -129,7 +129,7 @@ test("a demo table seats bots that bid, place and play a solo game to full time"
   });
   try {
     await waitFor(() => solo.connected, (ready) => ready, "socket");
-    const created = await emit(solo, "createGame", { name: "Fahim", playerCount: 4, mode: "current", demo: true });
+    const created = await emit(solo, "createGame", { name: "Fahim", playerCount: 4, mode: demoMode, demo: true });
     assert.equal(created.ok, true);
     await waitFor(() => state, (s) => s?.phase === "formations", "formations straight away");
     assert.equal(state.demo, true);
@@ -170,6 +170,11 @@ test("a demo table seats bots that bid, place and play a solo game to full time"
     assert.equal(state.results.teams.length, 4);
     for (const team of state.results.teams) {
       assert.equal(team.slots.filter((slot) => slot.player).length, 11);
+      if (demoMode === "past") {
+        const legends = team.slots.filter((slot) => String(slot.player.type).startsWith("Legend")).length;
+        assert.ok(legends >= 7, team.name + " has only " + legends + " legends or heroes");
+        console.log("demo past XI legends/heroes:", team.name, legends);
+      }
       assert.ok(team.budget >= 0);
     }
     assert.ok(botBids.length > 20, "bots bid on every player");

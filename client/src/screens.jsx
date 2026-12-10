@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FORMATIONS, formationById, formationHasWingBack } from "../../shared/formations.js";
 import { flag } from "./flags.js";
 import { Pitch } from "./pitch.jsx";
@@ -7,14 +7,16 @@ export const RULES = [
   ["The table", "Up to six friends, one link. The host picks 2–6 players and a mode, then reads out the password. Everyone else taps Join."],
   ["Money", "Two, three or four players start with £750m each. Five or six start with £900m each. You can spend it all. The minimum bid is £1m. You have to bid on every player while you still have at least £1m. There is no timer."],
   ["Sealed bids", "Lock your bid without seeing the others. When everyone has locked, the bids are shown together and the highest bidder pays what they offered."],
-  ["Ties", "Only the tied players bid again, in secret, and the new bid has to be higher. If only one of them can afford to go higher, they win at the original price. If nobody can, the tie is drawn at random and that price stands."],
+  ["Ties", "Only the tied players bid again, once, in secret, and the new bid has to be higher than the tied amount. If only one of them can afford to go higher, they win at the original price. If nobody can, the tie is drawn at random and that price stands. If the single re-bid is still level, the footballer is discarded: nobody gets him and the auction moves on to the next one."],
   ["Your XI", "Pick one of 12 shapes before the auction. A player can fill any position listed for him. If he fits one open spot, he goes there. If he fits more than one, you choose. Wing-back spots (LWB and RWB) can be filled by that side’s full-back or wide midfielder, because the pool has no wing-back tag."],
+  ["The end", "The auction ends the moment every player’s starting XI is full. Benches are never filled for their own sake. Then each XI is revealed, one team at a time, and the highest rated XI wins."],
+  ["Legends and heroes", "Past and present only: at least 7 of your 11 starters must be legends or heroes. Once you have four current players in your XI, any other current player you win goes on the bench so your remaining spots stay open for legends and heroes. Current players mode has no such rule."],
   ["The bench", "If you win someone who fits none of your open spots, he goes on the bench. The bench does not count toward your rating or your eleven. If parking him on the bench would make it impossible for every team to finish, that bid is set aside and the highest bid that keeps the game alive wins."],
   ["Out of funds", "If you still have empty spots and under £1m, you stay in at £0. You only get the player when a paid bid cannot take him without leaving an XI short. That one is a free transfer."],
   ["Hidden ratings", "EA FC ratings stay hidden all night. At the end, each XI is averaged and rounded. The highest rounded rating wins. A tie on that number is a shared win. The bench is left out."],
   ["Mystery players", "Up to three players a game are auctioned from a clue instead of a name. You see a position only when it would not point to one person. The name comes out when the bids do."],
   ["If someone drops", "Refresh the page, or rejoin with the password and the same name. Your team and budget stay. If they are gone for a minute mid-bid, the table locks the minimum legal bid for them so the night can finish."],
-  ["The pool", "Each game draws six to nine star players for every person at the table, then good and semi-decent players so the shapes can be filled. Players from the last few games are less likely to come up again."],
+  ["The pool", "Each game draws six to nine star players for every person at the table, then good and semi-decent players so the shapes can be filled. In Past and present the draw is legend and hero heavy, roughly two thirds legends and heroes and one third current players. Players from the last few games are less likely to come up again."],
 ];
 
 function positionLine(lot) {
@@ -356,17 +358,51 @@ export function FormationPick({ state, send }) {
 export function Results({ state, leave }) {
   const results = state.results;
   const lead = results.teams[0];
+  const total = results.teams.length;
+  const seenKey = "sxi-seen-" + state.code;
+  const alreadySeen = (() => {
+    try {
+      return sessionStorage.getItem(seenKey) === "1" || sessionStorage.getItem("sxi-fast") === "1";
+    } catch {
+      return false;
+    }
+  })();
+  const [shown, setShown] = useState(alreadySeen ? total : 0);
+  useEffect(() => {
+    if (shown >= total) {
+      try {
+        sessionStorage.setItem(seenKey, "1");
+      } catch {
+        /* ignore */
+      }
+      return undefined;
+    }
+    const timer = setTimeout(() => setShown((value) => value + 1), shown === 0 ? 900 : 2600);
+    return () => clearTimeout(timer);
+  }, [shown, total, seenKey]);
+  const done = shown >= total;
+  // Teams come out from the bottom of the table up, so the winner is the last one revealed.
+  const visible = results.teams.map((team, index) => ({ team, index })).filter(({ index }) => index >= total - shown);
   return (
     <div className="stack" data-testid="results">
-      <div className="results-hero">
+      {!done && (
+        <div className="results-hero" data-testid="results-reveal">
+          <p className="kicker">Every starting XI is full</p>
+          <h2 style={{ fontFamily: "var(--display)", fontSize: 34, letterSpacing: "-0.05em", margin: "6px 0" }}>
+            Revealing the teams… {shown}/{total}
+          </h2>
+          <button className="text-btn" type="button" data-testid="skip-reveal" onClick={() => setShown(total)}>Skip to the winner</button>
+        </div>
+      )}
+      {done && <div className="results-hero">
         <p className="kicker">{results.coWinners ? "Shared win" : "Full time"}</p>
         <h2 style={{ fontFamily: "var(--display)", fontSize: 42, letterSpacing: "-0.05em", margin: "6px 0" }}>
           {results.coWinners ? "Level at the top" : `${results.teams.find((team) => team.winner)?.name || lead.name} wins`}
         </h2>
         <div className="rating">{results.best}</div>
         <p className="hint">Average EA FC rating of the starting XI, rounded. Bench not included.</p>
-      </div>
-      {results.teams.map((team, index) => (
+      </div>}
+      {visible.slice().reverse().map(({ team, index }) => (
         <section key={team.playerId} className={team.winner ? "team-block winner" : "team-block"} data-testid={`team-${index}`}>
           <div className="team-head">
             <div>
@@ -390,7 +426,7 @@ export function Results({ state, leave }) {
           )}
         </section>
       ))}
-      <button className="btn" type="button" data-testid="new-game" onClick={leave}>New game</button>
+      {done && <button className="btn" type="button" data-testid="new-game" onClick={leave}>New game</button>}
     </div>
   );
 }

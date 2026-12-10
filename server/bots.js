@@ -1,6 +1,16 @@
 import { FORMATIONS } from "../shared/formations.js";
 import { lineFor, playerFitsRole } from "../shared/positions.js";
-import { MIN_BID, addBot, currentLot, lockFormation, placePlayer, publicLot, submitBid } from "./engine.js";
+import {
+  MAX_CURRENT_IN_XI,
+  MIN_BID,
+  addBot,
+  currentLot,
+  currentsInXI,
+  lockFormation,
+  placePlayer,
+  publicLot,
+  submitBid,
+} from "./engine.js";
 
 /**
  * Computer bidders for demo tables. A bot only uses what a person at the table could know:
@@ -38,9 +48,13 @@ function openSlots(player) {
   return (player.slots || []).filter((slot) => !slot.player);
 }
 
-function fitsOpenSpot(player, card) {
+function fitsOpenSpot(player, card, state) {
   const open = openSlots(player);
   if (!open.length) return false;
+  // Past and present: a bot with four current players in its XI can only start legends and heroes.
+  if (state?.mode === "past" && card.type && !String(card.type).startsWith("Legend") && currentsInXI(player) >= MAX_CURRENT_IN_XI) {
+    return false;
+  }
   if (card.positions && card.positions.length) {
     return open.some((slot) => playerFitsRole(card.positions, slot.role));
   }
@@ -58,7 +72,7 @@ export function chooseBid(state, bot, rng = state.rng || Math.random) {
   const budget = bot.budget;
   if (budget <= minimum) return minimum;
 
-  const fits = fitsOpenSpot(bot, card);
+  const fits = fitsOpenSpot(bot, card, state);
   // Keep a few million for every other spot that still needs filling.
   const stillToFill = fits ? Math.max(0, open - 1) : open;
   const ceiling = Math.max(minimum, Math.min(budget, budget - stillToFill * 3));

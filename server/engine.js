@@ -1,7 +1,10 @@
 import crypto from "node:crypto";
 import { formationById } from "../shared/formations.js";
 import { lineFor, playerFitsRole } from "../shared/positions.js";
-import { canMatchAll } from "./matching.js";
+import { canMatchAll, isLegendPlayer } from "./matching.js";
+
+export const MAX_CURRENT_IN_XI = 4;
+export const isLegend = isLegendPlayer;
 
 export const STARTING_BUDGET = 750;
 export const MIN_BID = 1;
@@ -11,10 +14,11 @@ export function budgetFor(playerCount) {
 }
 
 /** Whole stars per person. Real pools support 6–9; a short pool uses every star it has. */
-export function starsPerTable(playerCount, starPoolSize, rng) {
+export function starsPerTable(playerCount, starPoolSize, rng, minPer = 6) {
   const maxPer = Math.min(9, Math.floor(starPoolSize / playerCount));
   if (maxPer < 6) return null;
-  return 6 + Math.floor(rng() * (maxPer - 6 + 1));
+  const low = Math.min(Math.max(6, minPer), maxPer);
+  return low + Math.floor(rng() * (maxPer - low + 1));
 }
 export const HISTORY_WINDOW = 6;
 
@@ -85,6 +89,31 @@ function getPlayer(state, playerId) {
   const player = state.players.find((entry) => entry.id === playerId);
   if (!player) throw new GameError("You are not at this table.");
   return player;
+}
+
+/** Past and present only: no one may start more than four current players. */
+function capsActive(state) {
+  return state.mode === "past";
+}
+
+export function currentsInXI(player) {
+  return (player.slots || []).filter((slot) => slot.player && !isLegend(slot.player)).length;
+}
+
+/** How many more current players each owner may still start. null when the rule is off. */
+function capsOf(state, bump = null) {
+  if (!capsActive(state)) return null;
+  const caps = new Map();
+  for (const player of state.players) {
+    let allowance = Math.max(0, MAX_CURRENT_IN_XI - currentsInXI(player));
+    if (bump && bump.playerId === player.id) allowance = Math.max(0, allowance - 1);
+    caps.set(player.id, allowance);
+  }
+  return caps;
+}
+
+function canFinish(state, open, supply, caps = capsOf(state)) {
+  return canMatchAll(open, supply, caps ? { caps } : {});
 }
 
 function openSlotsOf(player) {
@@ -181,7 +210,8 @@ function toLot(state, player, mystery) {
 function buildDeck(state) {
   const tableSize = state.players.length;
   const stars = state.pool.filter((player) => player.tier === "Star");
-  const perPlayer = starsPerTable(tableSize, stars.length, state.rng);
+  const past = capsActive(state);
+  const perPlayer = starsPerTable(tableSize, stars.length, state.rng, past ? 8 : 6);
   const starTarget = perPlayer == null ? stars.length : tableSize * perPlayer;
   const rest = state.pool.filter((player) => player.tier !== "Star");
   const openRoles = openSlotList(state);
@@ -206,8 +236,22 @@ function buildDeck(state) {
   const usefulStars = stars.filter((player) =>
     openRoles.some((slot) => playerFitsRole(player.positions, slot.role)),
   );
-  let starsGot = take(usefulStars, starTarget);
-  if (starsGot < starTarget) starsGot += take(stars, starTarget - starsGot);
+  let starsGot = 0;
+  if (past) {
+    // Past and present: stars are mostly legends and heroes, with about one current star per person.
+    const legendStars = stars.filter(isLegend);
+    const currentStars = stars.filter((player) => !isLegend(player));
+    const currentTarget = Math.min(currentStars.length, tableSize);
+    const legendTarget = starTarget - currentTarget;
+    const fitsOpen = (player) => openRoles.some((slot) => playerFitsRole(player.positions, slot.role));
+    starsGot += take(legendStars.filter(fitsOpen), legendTarget);
+    if (starsGot < legendTarget) starsGot += take(legendStars, legendTarget - starsGot);
+    starsGot += take(currentStars.filter(fitsOpen), currentTarget);
+    if (starsGot < starTarget) starsGot += take(stars, starTarget - starsGot);
+  } else {
+    starsGot = take(usefulStars, starTarget);
+    if (starsGot < starTarget) starsGot += take(stars, starTarget - starsGot);
+  }
   if (starsGot !== starTarget) {
     throw new GameError("Couldn't draw enough star players for this table.");
   }
@@ -251,7 +295,7 @@ function buildDeck(state) {
   state.queue = mixByPosition(picked, state.rng).map((player) => toLot(state, player, mysteryIds.has(player.id)));
   state.lotIndex = 0;
 
-  if (!canMatchAll(openRoles, state.pool)) {
+  if (!canFinish(state, openRoles, state.pool)) {
     throw new GameError("These shapes can't be filled from this pool. Pick different formations.");
   }
 }
@@ -266,6 +310,25 @@ function injectOne(state) {
       openRoles.some((slot) => playerFitsRole(player.positions, slot.role)),
   );
   if (!candidates.length) return null;
+  if (capsActive(state)) {
+    // Past and present: when anyone still has to find legends or heroes, deal those first.
+    const caps = capsOf(state);
+    const needy = new Set(
+      state.players
+        .filter((player) => openSlotsOf(player).length > (caps.get(player.id) ?? 0))
+        .map((player) => player.id),
+    );
+    const wanted = candidates.filter(
+      (player) =>
+        isLegend(player) &&
+        openRoles.some((slot) => needy.has(slot.playerId) && playerFitsRole(player.positions, slot.role)),
+    );
+    if (wanted.length) {
+      const [pickedLegend] = weightedPick(wanted, 1, (player) => recencyWeight(player.id, state.historyCounts), state.rng);
+      state.queue.push(toLot(state, pickedLegend, false));
+      return pickedLegend;
+    }
+  }
   const starsAlready = state.queue.filter((lot) => lot.tier === "Star").length;
   const nonStars = candidates.filter((player) => player.tier !== "Star");
   const allowed = nonStars.length
@@ -402,17 +465,19 @@ function publicSquad(player, showRating) {
   };
 }
 
-function fittingSlots(player, lot) {
+function fittingSlots(player, lot, state) {
+  if (capsActive(state) && !isLegend(lot) && currentsInXI(player) >= MAX_CURRENT_IN_XI) return [];
   return openSlotsOf(player).filter((slot) => playerFitsRole(lot.positions, slot.role));
 }
 
 function classifyBids(state, lot, bidList) {
   const open = openSlotList(state);
   const supply = remainingSupply(state, lot.id);
-  const benchOk = canMatchAll(open, supply);
+  const caps = capsOf(state);
+  const benchOk = canFinish(state, open, supply, caps);
   return bidList.map((bid) => {
-    const fitting = fittingSlots(bid.player, lot);
-    if (benchOk) {
+    const fitting = fittingSlots(bid.player, lot, state);
+    if (benchOk && !caps) {
       return {
         ...bid,
         safeSlots: fitting,
@@ -420,10 +485,15 @@ function classifyBids(state, lot, bidList) {
         wouldBench: fitting.length === 0,
       };
     }
+    // Past and present: taking a spot can use up a current-player allowance, so check each spot.
+    const after = caps && !isLegend(lot) ? capsOf(state, { playerId: bid.player.id }) : caps;
     const safeSlots = [];
     for (const slot of fitting) {
       const rest = open.filter((entry) => entry.key !== slot.slotId);
-      if (canMatchAll(rest, supply)) safeSlots.push(slot);
+      if (canFinish(state, rest, supply, after)) safeSlots.push(slot);
+    }
+    if (benchOk && safeSlots.length === 0) {
+      return { ...bid, safeSlots, canTake: true, wouldBench: true };
     }
     return {
       ...bid,
@@ -549,7 +619,9 @@ function award(state, lot, winnerBid, classified, extra = {}) {
     state.reveal.placement = { type: "choice", slotIds: state.placement.slotIds.slice() };
   } else {
     player.bench.push(occupantFrom(lot, amount));
-    state.reveal.placement = { type: "bench" };
+    const capped =
+      capsActive(state) && !isLegend(lot) && currentsInXI(player) >= MAX_CURRENT_IN_XI && openSlotsOf(player).length > 0;
+    state.reveal.placement = capped ? { type: "bench", reason: "currentCap" } : { type: "bench" };
     state.placement = null;
   }
 
@@ -560,8 +632,39 @@ function award(state, lot, winnerBid, classified, extra = {}) {
   return state;
 }
 
+function discardLot(state, lot, top, classified) {
+  const amount = top[0].amount;
+  state.usedIds.add(lot.id);
+  state.discarded = (state.discarded || 0) + 1;
+  state.phase = "reveal";
+  state.reveal = {
+    kind: "discard",
+    lot: identityOf(lot),
+    bids: publicBids(classified, null),
+    tiedAmount: amount,
+    winnerId: null,
+    note: `Still level at £${amount}m after the re-bid. Nobody gets him, and the auction moves on.`,
+  };
+  state.tie = null;
+  state.placement = null;
+  state.bids = {};
+  state.bidAuto = {};
+  return state;
+}
+
 function beginTie(state, lot, top, classified) {
   const amount = top[0].amount;
+  if (state.tie) {
+    // This was the one allowed re-bid and it is still level. He is discarded, unless that would leave a team unable to finish.
+    const supply = remainingSupply(state, lot.id);
+    if (canFinish(state, openSlotList(state), supply)) return discardLot(state, lot, top, classified);
+    const winner = top[Math.floor(state.rng() * top.length)];
+    const names = top.map((bid) => bid.player.name).join(" and ");
+    return award(state, lot, winner, classified, {
+      tieBroken: true,
+      note: `${names} are still level at £${amount}m and he can't be discarded without leaving a team short, so the tie is drawn. ${winner.player.name} pays £${amount}m.`,
+    });
+  }
   const canRaise = [];
   const cannot = [];
   for (const bid of top) {
@@ -587,7 +690,7 @@ function beginTie(state, lot, top, classified) {
   }
 
   const ignored = classified.filter((bid) => !bid.canTake && bid.amount > amount);
-  let note = `Tie at £${amount}m. ${canRaise.map((bid) => bid.player.name).join(" and ")} bid again, in secret, higher than £${amount}m.`;
+  let note = `Tie at £${amount}m. ${canRaise.map((bid) => bid.player.name).join(" and ")} bid once more, in secret, higher than £${amount}m. If it's still level, he's discarded.`;
   if (cannot.length && canRaise.length > 1) {
     note += ` ${cannot.map((bid) => bid.player.name).join(" and ")} can't afford to go higher, so they're out of the tie.`;
   }
@@ -905,7 +1008,9 @@ export function viewFor(state, playerId) {
       id: you.id,
       name: you.name,
       budget: you.budget,
+      currentsInXI: currentsInXI(you),
     },
+    currentCap: capsActive(state) ? MAX_CURRENT_IN_XI : null,
     players: state.players.map((player) => ({
       id: player.id,
       name: player.name,
@@ -925,7 +1030,7 @@ export function viewFor(state, playerId) {
     yourBid: Object.prototype.hasOwnProperty.call(state.bids, you.id) ? state.bids[you.id] : null,
     minBid: state.tie ? state.tie.amount + 1 : MIN_BID,
     lot: state.phase === "bidding" ? publicLot(lot) : null,
-    auctionNumber: state.usedIds.size + (state.phase === "bidding" ? 1 : 0),
+    auctionNumber: ["bidding", "reveal", "placement"].includes(state.phase) ? state.lotIndex + 1 : 0,
     reveal: state.reveal
       ? {
           ...state.reveal,

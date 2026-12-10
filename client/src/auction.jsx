@@ -60,6 +60,9 @@ function BlockScreen({ lot, mode, stamp, revealed }) {
               {flag(lot.nationality) ? `${flag(lot.nationality)} ` : ""}
               {lot.nationality}
             </p>
+            {mode === "past" && lot.type && (
+              <p className="block-era">{String(lot.type).startsWith("Legend") ? "Legend / Hero" : "Current player"}</p>
+            )}
             {mode === "past" && lot.era && <p className="block-era">{lot.era}</p>}
             <p className="block-pos">{positionLine(lot)}</p>
             {revealed && lot.clue && <p className="block-era">{lot.clue}</p>}
@@ -244,7 +247,11 @@ export function Auction({ state, send }) {
             <p className="result-copy">{winner.name} wins {reveal.lot.name} for £{reveal.winningAmount}m</p>
           )}
           {reveal.kind === "tie" && <p className="result-copy">{reveal.note}</p>}
-          {reveal.kind === "win" && reveal.placement?.type === "bench" && <p className="hint">No open spot. He’s on the bench.</p>}
+          {reveal.kind === "discard" && <p className="result-copy" data-testid="discard-note">{reveal.note}</p>}
+          {reveal.kind === "win" && reveal.placement?.type === "bench" && reveal.placement.reason === "currentCap" && (
+            <p className="hint">{winner?.name} already has four current players in the XI, so he goes on the bench.</p>
+          )}
+          {reveal.kind === "win" && reveal.placement?.type === "bench" && reveal.placement.reason !== "currentCap" && <p className="hint">No open spot. He’s on the bench.</p>}
           {reveal.kind === "win" && reveal.placement?.type === "auto" && <p className="hint">Straight into the {reveal.placement.role}.</p>}
           {reveal.kind === "win" && reveal.placement?.type === "choice" && <p className="hint">He fits more than one spot. The winner chooses.</p>}
           {reveal.note && reveal.kind === "win" && <p className="note">{reveal.note}</p>}
@@ -268,6 +275,11 @@ export function Auction({ state, send }) {
       )}
       {state.phase === "placement" && state.placement && !state.placement.yours && (
         <p className="banner">Waiting for {state.placement.name} to choose a position.</p>
+      )}
+      {state.currentCap != null && state.phase === "bidding" && state.youMustBid && state.you.currentsInXI >= state.currentCap && filled < 11 && (
+        <p className="fine" data-testid="cap-hint">
+          You already have {state.currentCap} current players in your XI. If he’s a current player and you win him, he goes on the bench. Your other spots are for legends and heroes.
+        </p>
       )}
       {filled === 11 && state.phase === "bidding" && state.youMustBid && (
         <p className="fine">Your XI is full. If you win him, he goes on the bench.</p>
